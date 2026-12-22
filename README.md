@@ -146,7 +146,3 @@ The two saved files are in `q4-abstraction/output/` (`lab-scores.csv` and `lab-s
 Answer: `export()` is final because the order of the job (header, then rows, then footer) is the one thing that has to be identical for every exporter. If a subclass could override it, someone could skip the footer or print rows before the header, and the reports would stop matching each other. `formatHeader()` and `formatRow()` are abstract for the opposite reason. Only the subclass knows what a header or a row looks like in its format, and ReportExporter has no sensible default, so PHP makes every subclass write them.
 
 The three tools do different jobs here. The interface, Exportable, is the promise that `saveReport()` relies on. It accepts any Exportable and does not care how the text is produced. The abstract class, ReportExporter, holds the shared skeleton and leaves gaps for the subclasses to fill, and it cannot be created on its own (the last test shows the error). The trait, Timestampable, is a small block of ready-made code, `stamp()`, that gets copied into the class that uses it. It sits outside the inheritance line, and a class can use several traits while it can extend only one parent.
-
-## AI use
-
-Yes, I used an AI tool. Claude wrote the PHP classes, the index.php test scripts and the first draft of this README, and I used it to explain how the code works. I ran each question myself, read through the code and kept the output pasted above.
